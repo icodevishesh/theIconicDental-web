@@ -51,6 +51,67 @@ export const reviewSchema = z.object({
 
 export type ReviewInput = z.infer<typeof reviewSchema>;
 
+const optionalHttpUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .max(1000)
+    .optional()
+    .default("")
+    .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), {
+      message: `${label} must be a full http(s) URL.`,
+    });
+
+/** Webinar create/update payload. */
+export const webinarSchema = z
+  .object({
+    title: z.string().trim().min(3, "Title must be at least 3 characters").max(160),
+    description: z
+      .string()
+      .trim()
+      .min(10, "Description must be at least 10 characters")
+      .max(2000),
+    topic: z.string().trim().max(60).optional().default(""),
+    speakerName: z.string().trim().max(120).optional().default(""),
+    speakerRole: z.string().trim().max(160).optional().default(""),
+    // ISO date-time string (the admin form converts local time to ISO).
+    scheduledAt: z
+      .string()
+      .trim()
+      .min(1, "Date & time is required")
+      .refine((v) => !Number.isNaN(Date.parse(v)), { message: "Enter a valid date & time." }),
+    durationMinutes: z.coerce.number().int().min(1).max(600).optional().default(60),
+    registerUrl: optionalHttpUrl("Registration link"),
+    videoSource: z.enum(["none", "youtube", "upload"]).default("none"),
+    // Accept URL / embed / id; required only when videoSource is "youtube".
+    youtube: z.string().trim().max(2000).optional().default(""),
+    videoUrl: optionalHttpUrl("Video URL"),
+    videoPublicId: z.string().trim().max(300).optional().default(""),
+    thumbnailUrl: optionalHttpUrl("Thumbnail"),
+    featured: z.boolean().optional().default(false),
+    published: z.boolean().optional().default(true),
+  })
+  .superRefine((data, ctx) => {
+    if (data.videoSource === "youtube") {
+      if (!data.youtube || !isValidYouTubeInput(data.youtube)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["youtube"],
+          message: "Enter a valid YouTube URL, embed code, or video ID.",
+        });
+      }
+    }
+    if (data.videoSource === "upload" && !data.videoUrl) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["videoUrl"],
+        message: "Upload a video file, or choose another video option.",
+      });
+    }
+  });
+
+export type WebinarInput = z.infer<typeof webinarSchema>;
+
 export const loginSchema = z.object({
   // Accepts an email or a plain username, matched against ADMIN_EMAIL.
   email: z.string().trim().min(1, "Email or username is required"),

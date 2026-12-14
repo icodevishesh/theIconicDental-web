@@ -7,6 +7,8 @@ import { useState } from "react";
 const navItems = [
   { name: "Articles", href: "/admin/articles" },
   { name: "Customer Reviews", href: "/admin/reviews" },
+  { name: "Webinars", href: "/admin/webinars" },
+  { name: "Leads", href: "/admin/leads" },
 ];
 
 export function AdminShell({

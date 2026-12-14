@@ -1,6 +1,7 @@
 import { connectToDatabase } from "./db";
 import Article from "@/models/Article";
 import CustomerReview from "@/models/CustomerReview";
+import Webinar from "@/models/Webinar";
 import { buildYouTubeInfo, type YouTubeInfo } from "./youtube";
 import type { TocEntry } from "./content";
 
@@ -37,6 +38,35 @@ export interface ReviewView {
   featured: boolean;
   published: boolean;
   order: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WebinarView {
+  id: string;
+  title: string;
+  description: string;
+  topic: string;
+  speakerName: string;
+  speakerRole: string;
+  /** ISO date-time (UTC). */
+  scheduledAt: string;
+  durationMinutes: number;
+  registerUrl: string;
+  videoSource: "none" | "youtube" | "upload";
+  youtubeId: string;
+  youtube: YouTubeInfo | null;
+  videoUrl: string;
+  videoPublicId: string;
+  /** Custom cover image as entered by the admin ("" when none). */
+  thumbnailUrl: string;
+  /** Resolved cover: custom image, else the video's own thumbnail, else "". */
+  coverUrl: string;
+  hasVideo: boolean;
+  /** True while the session start time is in the future. */
+  isUpcoming: boolean;
+  featured: boolean;
+  published: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -139,4 +169,56 @@ export async function getPublishedReviews(): Promise<ReviewView[]> {
     .sort({ order: 1, createdAt: -1 })
     .lean();
   return docs.map(serializeReview);
+}
+
+/* ------------------------------ Webinars ------------------------------ */
+
+/** Cloudinary serves a poster frame when a video URL's extension is swapped to .jpg. */
+function cloudinaryPoster(videoUrl: string): string {
+  return /^https:\/\/res\.cloudinary\.com\//.test(videoUrl)
+    ? videoUrl.replace(/\.[a-z0-9]+(\?.*)?$/i, ".jpg")
+    : "";
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function serializeWebinar(doc: any, now: Date = new Date()): WebinarView {
+  const scheduled = doc.scheduledAt ? new Date(doc.scheduledAt) : null;
+  const youtube = doc.videoSource === "youtube" ? buildYouTubeInfo(doc.youtubeId) : null;
+  const videoUrl = doc.videoSource === "upload" ? doc.videoUrl ?? "" : "";
+  const thumbnailUrl = doc.thumbnailUrl ?? "";
+  return {
+    id: doc._id.toString(),
+    title: doc.title,
+    description: doc.description ?? "",
+    topic: doc.topic ?? "",
+    speakerName: doc.speakerName ?? "",
+    speakerRole: doc.speakerRole ?? "",
+    scheduledAt: scheduled ? scheduled.toISOString() : "",
+    durationMinutes: doc.durationMinutes ?? 60,
+    registerUrl: doc.registerUrl ?? "",
+    videoSource: doc.videoSource ?? "none",
+    youtubeId: youtube ? youtube.youtubeId : "",
+    youtube,
+    videoUrl,
+    videoPublicId: doc.videoPublicId ?? "",
+    thumbnailUrl,
+    coverUrl: thumbnailUrl || youtube?.thumbnailUrl || cloudinaryPoster(videoUrl),
+    hasVideo: !!youtube || !!videoUrl,
+    isUpcoming: !!scheduled && scheduled.getTime() > now.getTime(),
+    featured: !!doc.featured,
+    published: doc.published !== false,
+    createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : "",
+    updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : "",
+  };
+}
+
+/** Published webinars: upcoming soonest-first, then recorded newest-first. */
+export async function getPublishedWebinars(): Promise<WebinarView[]> {
+  await connectToDatabase();
+  const docs = await Webinar.find({ published: true }).sort({ scheduledAt: -1 }).lean();
+  const now = new Date();
+  const all = docs.map((d) => serializeWebinar(d, now));
+  const upcoming = all.filter((w) => w.isUpcoming).reverse();
+  const recorded = all.filter((w) => !w.isUpcoming);
+  return [...upcoming, ...recorded];
 }
