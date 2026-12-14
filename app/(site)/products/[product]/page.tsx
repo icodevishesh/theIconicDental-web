@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import {
   labProducts,
@@ -218,7 +219,7 @@ export default async function ProductPage({
             Ready to order {data.title}?
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Button href="/#contact" variant="aqua">
+            <Button href={CONNECT_APP_URL} external variant="aqua">
               Start a case →
             </Button>
             <Button href="/dental-lab-services" variant="light">

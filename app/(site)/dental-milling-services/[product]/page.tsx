@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import {
   labProducts,
@@ -11,7 +12,7 @@ import {
   millingFaqs,
 } from "@/lib/data/products";
 
-const PARTNER_URL = "https://connect.fynback.com/";
+const PARTNER_URL = CONNECT_APP_URL;
 
 export function generateStaticParams() {
   return labProducts.map((p) => ({ product: p.slug }));

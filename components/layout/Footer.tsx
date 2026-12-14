@@ -9,7 +9,6 @@ const columns = [
     heading: "Services",
     links: [
       { label: "Design Services", href: "/design-services" },
-      { label: "Dental Lab", href: "/dental-lab-services" },
       { label: "Fixed Prosthesis", href: "/services/fixed-prosthesis" },
       { label: "Digital Dentures", href: "/services/digital-dentures" },
       { label: "Implants", href: "/services/implants" },
@@ -20,6 +19,7 @@ const columns = [
     heading: "Learnings & Company",
     links: [
       { label: "Articles", href: "/articles" },
+      { label: "Webinars", href: "/webinars" },
       { label: "Customer Reviews", href: "/customer-reviews" },
       { label: "About Us", href: "/#about" },
       {

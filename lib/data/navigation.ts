@@ -1,21 +1,12 @@
 import type { NavItem, NavLink } from "@/lib/types";
 
-/** Lab-product links surfaced directly in the "Dental Lab" submenu. */
-const labSubmenu: NavLink[] = [
-  { label: "Explore all products", href: "/dental-lab-services" },
-  { label: "Zirconia Crowns", href: "/products/zirconia-crowns" },
-  { label: "All-on-X Hybrids", href: "/products/all-on-x-hybrids" },
-  { label: "e.max Restorations", href: "/products/e-max-restorations" },
-  { label: "PFM Crowns", href: "/products/pfm-crowns" },
-  { label: "Surgical Guides", href: "/products/surgical-guides" },
-  { label: "Night Guards", href: "/products/night-guards" },
-  { label: "Printed Models & Dies", href: "/products/printed-models-dies" },
-];
+/** Iconic Connect sign-in — target for "Start a case" and "Become a milling partner". */
+export const CONNECT_APP_URL = "https://connectapp.theiconicdental.com/auth/sign-in";
 
 /** Milling links surfaced in the "Dental Milling" submenu (dental labs only). */
 const millingSubmenu: NavLink[] = [
   { label: "Explore milling services", href: "/dental-milling-services" },
-  { label: "Become a milling partner", href: "https://connect.fynback.com/", openInNewTab: true },
+  { label: "Become a milling partner", href: CONNECT_APP_URL, openInNewTab: true },
   { label: "Zirconia Crowns", href: "/dental-milling-services/zirconia-crowns" },
   { label: "Full Contour Zirconia", href: "/dental-milling-services/full-contour-zirconia" },
   { label: "Screw Retained Zirconia Bridge", href: "/dental-milling-services/screw-retained-zirconia-bridge" },
@@ -37,7 +28,6 @@ export const navItems: NavItem[] = [
     href: "/design-services",
     groups: [
       { label: "Design Services", href: "/design-services", children: designSubmenu },
-      { label: "Dental Lab", href: "/dental-lab-services", children: labSubmenu },
       { label: "Dental Milling", href: "/dental-milling-services", children: millingSubmenu },
     ],
   },
@@ -46,11 +36,12 @@ export const navItems: NavItem[] = [
     href: "/articles",
     menu: [
       { label: "Articles", href: "/articles" },
+      { label: "Webinars", href: "/webinars" },
       { label: "Customer Reviews", href: "/customer-reviews" },
     ],
   },
   { label: "About Us", href: "/#about" },
-  { label: "Iconic Connect", href: "https://connectapp.theiconicdental.com/auth/sign-in", openInNewTab: true },
+  { label: "Iconic Connect", href: CONNECT_APP_URL, openInNewTab: true },
   {
     label: "Quick Links",
     href: "/#faq",
@@ -62,7 +53,7 @@ export const navItems: NavItem[] = [
   },
 ];
 
-export const CTA = { label: "Start a case", href: "/#contact" };
+export const CTA = { label: "Start a case", href: CONNECT_APP_URL };
 
 export const contact = {
   phone: "+1 209 751 0975",

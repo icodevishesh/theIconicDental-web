@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { getPublishedReviews, type ReviewView } from "@/lib/queries";
 
 export const metadata: Metadata = {
@@ -202,7 +203,7 @@ export default async function CustomerReviewsPage() {
           <h2 className="max-w-[16ch] text-[clamp(2.3rem,4vw,3.7rem)] font-medium leading-[1.05] tracking-tight">
             Ready to experience the workflow?
           </h2>
-          <Button href="/#contact" variant="aqua">
+          <Button href={CONNECT_APP_URL} external variant="aqua">
             Start a case →
           </Button>
         </div>

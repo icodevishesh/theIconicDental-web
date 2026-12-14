@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { getArticlePost, articleCards, type ArticleCard } from "@/lib/data/articles";
 import { sanitizeArticleHtml } from "@/lib/content";
 import { getArticleBySlug, incrementArticleViews, getPublishedArticles } from "@/lib/queries";
@@ -180,7 +181,7 @@ export default async function ArticlePage({
           <h2 className="max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.1] tracking-tight">
             Ready to submit a cleaner digital case?
           </h2>
-          <Button href="/#contact" variant="aqua">
+          <Button href={CONNECT_APP_URL} external variant="aqua">
             Start a case →
           </Button>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { CatalogGrid } from "@/components/catalog/CatalogGrid";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     "One milling partner. Multiple milling solutions. Outsourced dental milling for dental laboratories only — zirconia, e.max, PMMA and titanium units with 48-hour milling turnaround.",
 };
 
-const PARTNER_URL = "https://connect.fynback.com/";
+const PARTNER_URL = CONNECT_APP_URL;
 
 const steps = [
   {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { CONNECT_APP_URL } from "@/lib/data/navigation";
 import { CatalogGrid } from "@/components/catalog/CatalogGrid";
 
 export const metadata: Metadata = {
@@ -50,7 +51,7 @@ export default function DentalLabServicesPage() {
               Share the prescription and scan. Our team will help you select the right restoration
               and workflow.
             </p>
-            <Button href="/#contact" variant="aqua">
+            <Button href={CONNECT_APP_URL} external variant="aqua">
               Start a case →
             </Button>
           </div>

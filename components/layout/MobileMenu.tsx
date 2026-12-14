@@ -219,6 +219,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         {/* Start a case CTA */}
         <Link
           href={CTA.href}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={onClose}
           className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-teal px-6 py-3.5 text-sm font-semibold text-paper shadow-md transition-colors hover:bg-ink"
         >
