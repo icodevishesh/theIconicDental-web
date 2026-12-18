@@ -123,7 +123,7 @@ export default async function ArticlePage({
       <section className="bg-teal pb-[86px] pt-[72px] text-paper">
         <div className="mx-auto max-w-[1200px] px-6">
           <span className="eyebrow capitalize text-aqua">{post.category}</span>
-          <h1 className="my-5 max-w-[16ch] text-[clamp(2.8rem,6vw,5rem)] font-medium leading-[1.08] tracking-tight">
+          <h1 className="my-5 max-w-[20ch] text-[clamp(1.8rem,6vw,4rem)] font-medium leading-[1.08] tracking-tight">
             {post.title}
           </h1>
           <p className="max-w-[760px] text-[1.12rem] text-white/82">{post.dek}</p>
