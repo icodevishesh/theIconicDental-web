@@ -7,7 +7,7 @@ import { getPublishedArticles } from "@/lib/queries";
 // Read the database on each request so newly published articles show up.
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://iconicdentaldesigns.com";
+const SITE_URL = "https://theiconicdental.com";
 
 const staticPaths = [
   "",

@@ -3,7 +3,7 @@ import "./globals.css";
 import { poppins } from "./fonts";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://iconicdentaldesigns.com"),
+  metadataBase: new URL("https://theiconicdental.com"),
   title: {
     default: "Iconic Dental Designs | Global Digital Dental Lab",
     template: "%s | Iconic Dental",

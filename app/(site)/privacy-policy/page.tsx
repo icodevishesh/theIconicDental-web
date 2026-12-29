@@ -29,11 +29,11 @@ export const metadata: Metadata = {
         title: "Privacy Policy | Iconic Dental Designs",
         description:
             "Review the privacy policy of Iconic Dental Designs. Learn how we protect your data and information when using our website and services.",
-        url: "https://iconicdentaldesigns.com/privacy-policy",
+        url: "https://theiconicdental.com/privacy-policy",
         siteName: "Iconic Dental Designs",
         images: [
             {
-                url: "https://iconicdentaldesigns.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheaderwhitelogo.5100be96.png&w=640&q=75",
+                url: "https://theiconicdental.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheaderwhitelogo.5100be96.png&w=640&q=75",
                 width: 1200,
                 height: 630,
                 alt: "Iconic Dental Designs",
@@ -47,11 +47,11 @@ export const metadata: Metadata = {
         description:
             "Review the privacy policy of Iconic Dental Designs. Learn how we protect your data and information when using our website and services.",
         images: [
-            "https://iconicdentaldesigns.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheaderwhitelogo.5100be96.png&w=640&q=75"
+            "https://theiconicdental.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fheaderwhitelogo.5100be96.png&w=640&q=75"
         ],
     },
     alternates: {
-        canonical: "https://iconicdentaldesigns.com/privacy-policy",
+        canonical: "https://theiconicdental.com/privacy-policy",
     },
 }
 

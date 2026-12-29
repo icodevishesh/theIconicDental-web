@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Contact Iconic Dental Designs | 24/7 Support",
     description:
       "Get in touch with Iconic Dental for inquiries and service requests. Our team is available 24/7 to support dental labs and clinics across the globe.",
-    url: "https://iconicdentaldesigns.com/contact-us",
+    url: "https://theiconicdental.com/contact-us",
     siteName: "Iconic Dental Designs",
     images: [
       {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://iconicdentaldesigns.com/contact-us",
+    canonical: "https://theiconicdental.com/contact-us",
     
   },
 };
