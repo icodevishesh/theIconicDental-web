@@ -16,6 +16,7 @@ const staticPaths = [
   "/dental-milling-services",
   "/articles",
   "/customer-reviews",
+  "/webinars",
   "/contact-us",
   "/download-rx-form",
   "/shipping-label",
